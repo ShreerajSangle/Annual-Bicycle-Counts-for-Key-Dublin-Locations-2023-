@@ -1,0 +1,13 @@
+[project]
+name = "dublin-cycling-dashboard"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "app"]
+extend-exclude = ["archive"]
