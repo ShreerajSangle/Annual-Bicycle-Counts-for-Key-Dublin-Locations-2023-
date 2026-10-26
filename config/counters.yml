@@ -1,0 +1,17 @@
+# One entry per physical counter. `prefix` is matched against the start of the raw
+# column header, so notes added to headers in later years (e.g. roadworks remarks)
+# don't break the mapping. Coordinates are filled in from the DCC location file
+# (not fetched yet), so they are intentionally null.
+counters:
+  - {id: charleville_mall,      label: "Charleville Mall",              prefix: "Charleville Mall",                 lat: null, lon: null}
+  - {id: clontarf_james_larkin, label: "Clontarf - James Larkin Rd",     prefix: "Clontarf - James Larkin Rd",       lat: null, lon: null}
+  - {id: clontarf_pebble_beach, label: "Clontarf - Pebble Beach",       prefix: "Clontarf - Pebble Beach Carpark",  lat: null, lon: null}
+  - {id: drumcondra_inbound,    label: "Drumcondra Inbound",            prefix: "Drumcondra Cyclists Inbound",      lat: null, lon: null}
+  - {id: drumcondra_outbound,   label: "Drumcondra Outbound",           prefix: "Drumcondra Cyclists Outbound",     lat: null, lon: null}
+  - {id: griffith_clare_rd,     label: "Griffith Ave (Clare Rd side)",  prefix: "Griffith Avenue (Clare Rd Side)",  lat: null, lon: null}
+  - {id: griffith_lane,         label: "Griffith Ave (Lane side)",      prefix: "Griffith Avenue (Lane Side)",      lat: null, lon: null}
+  - {id: grove_road,            label: "Grove Road",              prefix: "Grove Road Totem",                 lat: null, lon: null}
+  - {id: north_strand_nb,       label: "North Strand Rd N/B",           prefix: "North Strand Rd N/B",              lat: null, lon: null}
+  - {id: north_strand_sb,       label: "North Strand Rd S/B",           prefix: "North Strand Rd S/B",              lat: null, lon: null}
+  - {id: richmond_inbound,      label: "Richmond St Inbound",           prefix: "Richmond Street Inbound",          lat: null, lon: null}
+  - {id: richmond_outbound,     label: "Richmond St Outbound",          prefix: "Richmond Street Outbound",         lat: null, lon: null}
