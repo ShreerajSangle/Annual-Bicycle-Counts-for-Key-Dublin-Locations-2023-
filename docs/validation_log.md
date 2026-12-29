@@ -33,7 +33,7 @@
 | Separate calculation | Exposure at all six counters recalculated without the pipeline | Matches |
 | Rule can say "no difference" | Identical demand every day fed in | Gives no advice, as it should |
 | Unused weeks | Advice from odd weeks tested on even weeks | Direction held at 6 of 6; saving still 10% or more at 4 of 6 |
-| Match with official source | 50 sampled values | **Not done yet** |
+| Match with official source | Whole 2023 file compared with the [official download](https://data.smartdublin.ie/dataset/d26ce6c0-2e1c-4b72-8fbd-cb9f9cbbc118/resource/d3dc292c-1612-4474-8218-c0bbddce77b0/download/cycle-counts-1-jan-31-december-2023.csv) by script, 29 December 2026 | Identical, byte for byte |
 | Reproduced by another person | README only | **Not done yet** |
 
 ## Known issues
