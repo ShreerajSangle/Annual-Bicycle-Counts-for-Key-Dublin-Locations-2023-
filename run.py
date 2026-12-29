@@ -4,7 +4,7 @@ import re
 
 import pandas as pd
 
-from src import audit_v1, charts, clean, quality, windows
+from src import audit_v1, charts, clean, quality, windows, years
 
 OUT = clean.ROOT / "outputs"
 DOCS_WITH_TABLES = ["README.md", "docs/brief.md", "docs/validation_log.md"]
@@ -79,13 +79,30 @@ def main():
     charts.profile_chart(profile, names, ["grove_road", "james_larkin_rd"], OUT / "charts/hourly_profile.png")
     charts.availability_chart(hourly, table, names, OUT / "charts/availability.png")
 
+    # 4. Would the 2023 advice have worked in other years? The advice file is read, never rewritten.
+    frozen = pd.read_csv(OUT / "recommendations_2023.csv")
+    checks, year_quality, year_relative = years.check_all(frozen, holidays)
+    standing = years.standing(checks)
+    save(checks, "year_check")
+    save(year_quality, "year_quality")
+    save(year_relative, "year_relative")
+    save(standing, "year_standing")
+    save(years.blanket_by_year(checks, advice), "blanket_rules_by_year")
+    every_year = pd.concat([relative.assign(year=clean.BASE_YEAR), year_relative])
+    charts.years_chart(
+        every_year, names[accepted].to_dict(), sorted(clean.RAW_FILES), OUT / "charts/years.png"
+    )
+
     shown = pd.DataFrame(
         {
             "Site": advice["site_name"],
             **{f"{o} passes": advice[f"{o.lower()}_passes"].map("{:.0f}".format) for o in windows.OPTIONS},
             "Fewest cyclists exposed": advice["recommended"],
             "Clearly busier": advice["avoid"].replace("", "–"),
-            "Evidence": advice["evidence"],
+            "Held in other years": standing["years_held"].astype(str)
+            + " of "
+            + standing["years_testable"].astype(str),
+            "Evidence": standing["standing"],
         }
     )
     status = pd.DataFrame(
@@ -95,7 +112,13 @@ def main():
             "Why": table["reason"] + table["note"].map(lambda n: f". {n}" if n else ""),
         }
     )
-    fill_tables({"timing-table": shown, "quality-table": status})
+    grid = checks.assign(
+        cell=checks["label"] + checks["reason"].map(lambda r: f" ({r[0].lower() + r[1:]})" if r else "")
+    )
+    grid = grid.pivot(index="site_id", columns="year", values="cell").loc[accepted].reset_index(drop=True)
+    grid.columns = [str(c) for c in grid.columns]
+    grid.insert(0, "Site", advice["site_name"])
+    fill_tables({"timing-table": shown, "quality-table": status, "years-table": grid})
     print(shown.to_string(index=False))
 
 

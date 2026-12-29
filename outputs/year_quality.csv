@@ -1,0 +1,37 @@
+year,site_name,site_id,status,reason,hours_reported_pct,all_zero_days,usable_hours_pct,daytime_zero_pct,total_passes
+2022,Charleville Mall,charleville_mall,accepted,Passes all checks,99.9000,0,99.9000,0.2000,131191
+2022,"Clontarf, James Larkin Rd",james_larkin_rd,accepted,Passes all checks,100.0000,0,100.0000,0.1000,341478
+2022,"Clontarf, Pebble Beach",pebble_beach,accepted,Passes all checks,100.0000,0,100.0000,0.0000,443273
+2022,Drumcondra counter 1,drumcondra_1,rejected,Reports zero for the whole year,100.0000,365,0.0000,,0
+2022,Drumcondra counter 2,drumcondra_2,accepted,Passes all checks,100.0000,0,100.0000,4.1000,71834
+2022,"Griffith Ave, Clare Rd side",griffith_clare,part-year,Only 84% of hours are usable,99.9000,58,84.0000,0.7000,64708
+2022,"Griffith Ave, lane side",griffith_lane,rejected,"Zero in 37% of daytime hours: under-counting or barely used, cannot tell which",99.9000,58,84.1000,36.5000,24996
+2022,Grove Road,grove_road,accepted,Passes all checks,100.0000,0,100.0000,0.0000,959385
+2022,North Strand Rd northbound,north_strand_nb,part-year,Usable readings stop on 26 July,99.9000,158,56.6000,0.0000,227052
+2022,North Strand Rd southbound,north_strand_sb,part-year,Usable readings stop on 5 May,34.1000,0,34.1000,0.0000,104828
+2022,Richmond St outbound,richmond_out,accepted,Passes all checks,100.0000,0,100.0000,0.2000,458548
+2022,Richmond St inbound,richmond_in,accepted,Passes all checks,100.0000,0,100.0000,0.0000,504657
+2024,Charleville Mall,charleville_mall,rejected,No readings at all,0.0000,0,0.0000,,0
+2024,"Clontarf, James Larkin Rd",james_larkin_rd,accepted,Passes all checks,100.0000,0,100.0000,0.0000,301638
+2024,"Clontarf, Pebble Beach",pebble_beach,accepted,Passes all checks,100.0000,0,100.0000,0.0000,445860
+2024,Drumcondra inbound,drumcondra_in,rejected,No readings at all,0.0000,0,0.0000,,0
+2024,Drumcondra outbound,drumcondra_out,rejected,Reports zero for the whole year,100.0000,366,0.0000,,0
+2024,"Griffith Ave, Clare Rd side",griffith_clare,accepted,Passes all checks,100.0000,0,100.0000,0.3000,101844
+2024,"Griffith Ave, lane side",griffith_lane,accepted,Passes all checks,100.0000,0,100.0000,2.0000,76571
+2024,Grove Road,grove_road,accepted,Passes all checks,100.0000,0,100.0000,0.0000,946544
+2024,North Strand Rd northbound,north_strand_nb,rejected,Reports zero for the whole year,100.0000,366,0.0000,,0
+2024,North Strand Rd southbound,north_strand_sb,rejected,No readings at all,0.0000,0,0.0000,,0
+2024,Richmond St inbound,richmond_in,accepted,Passes all checks,100.0000,0,100.0000,0.0000,470971
+2024,Richmond St outbound,richmond_out,accepted,Passes all checks,100.0000,0,100.0000,0.1000,388887
+2025,Charleville Mall,charleville_mall,rejected,No readings at all,0.0000,0,0.0000,,0
+2025,"Clontarf, James Larkin Rd",james_larkin_rd,accepted,Passes all checks,99.7000,0,99.7000,0.1000,306095
+2025,"Clontarf, Pebble Beach",pebble_beach,accepted,Passes all checks,99.7000,0,99.7000,0.1000,466083
+2025,Drumcondra inbound,drumcondra_in,rejected,No readings at all,0.0000,0,0.0000,,0
+2025,Drumcondra outbound,drumcondra_out,part-year,Only 17% of hours are usable,100.0000,303,17.0000,6.9000,6556
+2025,"Griffith Ave, Clare Rd side",griffith_clare,accepted,Passes all checks,100.0000,0,100.0000,0.3000,123088
+2025,"Griffith Ave, lane side",griffith_lane,accepted,Passes all checks,100.0000,0,100.0000,5.6000,68679
+2025,Grove Road,grove_road,part-year,Usable readings stop on 29 October,82.5000,0,82.5000,0.0000,848409
+2025,North Strand Rd northbound,north_strand_nb,part-year,Only 83% of hours are usable,100.0000,62,83.0000,0.2000,401560
+2025,North Strand Rd southbound,north_strand_sb,part-year,Only 83% of hours are usable,83.0000,0,83.0000,0.2000,466116
+2025,Richmond St inbound,richmond_in,part-year,Usable readings stop on 3 January,0.8000,0,0.8000,0.0000,2139
+2025,Richmond St outbound,richmond_out,part-year,Only 62% of hours are usable,62.2000,0,62.2000,0.1000,232315

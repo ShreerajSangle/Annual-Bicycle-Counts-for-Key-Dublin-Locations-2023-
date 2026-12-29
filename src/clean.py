@@ -11,20 +11,29 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data/raw/cycle-counts-1-jan-31-december-2023.csv"
+BASE_YEAR = 2023
+RAW_FILES = {
+    2022: ROOT / "data/raw/cycle-counts-2022.csv",
+    2023: ROOT / "data/raw/cycle-counts-1-jan-31-december-2023.csv",
+    2024: ROOT / "data/raw/cycle-counts-1-jan-31-december-2024.csv",
+    2025: ROOT / "data/raw/cycle-counts-1-jan-31-december-2025.csv",
+}
+RAW = RAW_FILES[BASE_YEAR]
 SITES = ROOT / "data/reference/sites.csv"
-HOLIDAYS = ROOT / "data/reference/holidays_2023.csv"
+HOLIDAYS = ROOT / "data/reference/holidays.csv"
 
 
-def load_raw(path=RAW):
+def load_raw(year=BASE_YEAR):
     """Raw file with a parsed time index. Values are untouched."""
-    raw = pd.read_csv(path)
+    raw = pd.read_csv(RAW_FILES[year], encoding="utf-8-sig")  # 2025 starts with a hidden marker
     raw["Time"] = pd.to_datetime(raw["Time"], format="%d/%m/%Y %H:%M")
     return raw.set_index("Time")
 
 
-def load_sites(path=SITES):
-    return pd.read_csv(path)
+def load_sites(year=BASE_YEAR):
+    """Which source column belongs to which counter in a given year."""
+    sites = pd.read_csv(SITES)
+    return sites[sites["year"] == year].drop(columns="year").reset_index(drop=True)
 
 
 def load_holidays(path=HOLIDAYS):
@@ -34,8 +43,8 @@ def load_holidays(path=HOLIDAYS):
 def drop_clock_change_row(raw):
     """Remove the blank row the source adds when clocks go forward.
 
-    On 26 March 2023 the hour 01:00-02:00 did not exist. The file fills the gap
-    with an all-blank row labelled 02:00, just before the real 02:00 row.
+    On the last Sunday in March the hour 01:00-02:00 does not exist. Each file fills
+    the gap with an all-blank row labelled 02:00, just before the real 02:00 row.
     Only all-blank rows with a repeated label are dropped.
     """
     phantom = raw.index.duplicated(keep=False) & raw.isna().all(axis=1).to_numpy()
@@ -65,10 +74,10 @@ def site_totals(raw, sites):
     return raw[list(totals["source_column"])].set_axis(list(totals["site_id"]), axis=1)
 
 
-def load_clean():
+def load_clean(year=BASE_YEAR):
     """Hourly totals: one row per real hour, one column per counter."""
-    sites = load_sites()
-    raw = drop_clock_change_row(load_raw())
+    sites = load_sites(year)
+    raw = drop_clock_change_row(load_raw(year))
     unmapped = set(raw.columns) ^ set(sites["source_column"])
     if unmapped:
         raise ValueError(f"sites.csv does not match the raw file: {unmapped}")

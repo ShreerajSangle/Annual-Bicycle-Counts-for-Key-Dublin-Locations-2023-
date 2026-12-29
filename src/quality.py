@@ -49,7 +49,13 @@ def assess(hourly):
             )
         elif coverage < MIN_COVERAGE:
             last = series.last_valid_index()
-            status, reason = "part-year", f"Usable readings stop on {last.day} {last:%B}"
+            ends_early = (hourly.index[-1] - last).days >= 7
+            status = "part-year"
+            reason = (
+                f"Usable readings stop on {last.day} {last:%B}"
+                if ends_early
+                else f"Only {coverage:.0%} of hours are usable"
+            )
         else:
             status, reason = "accepted", "Passes all checks"
         rows.append(
