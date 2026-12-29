@@ -1,0 +1,33 @@
+source_column,site_id,site_name,role
+Charleville Mall (Unable to Reinstall Repaired Counter due to Roadworks 23.08.2023),charleville_mall,Charleville Mall,total
+Charleville Mall (Unable to Reinstall Repaired Counter due to Roadworks 23.08.2023) North Cyclist,charleville_mall,Charleville Mall,direction
+Charleville Mall (Unable to Reinstall Repaired Counter due to Roadworks 23.08.2023) South Cyclist,charleville_mall,Charleville Mall,direction
+Clontarf - James Larkin Rd,james_larkin_rd,"Clontarf, James Larkin Rd",total
+Clontarf - James Larkin Rd Cyclist West,james_larkin_rd,"Clontarf, James Larkin Rd",direction
+Clontarf - James Larkin Rd Cyclist East,james_larkin_rd,"Clontarf, James Larkin Rd",direction
+Clontarf - Pebble Beach Carpark,pebble_beach,"Clontarf, Pebble Beach",total
+Clontarf - Pebble Beach Carpark Cyclist West,pebble_beach,"Clontarf, Pebble Beach",direction
+Clontarf - Pebble Beach Carpark Cyclist East,pebble_beach,"Clontarf, Pebble Beach",direction
+Drumcondra Cyclists Inbound (Not On Site - Roadworks) Cyclist,drumcondra_in,Drumcondra inbound,total
+Drumcondra Cyclists Inbound (Not On Site - Roadworks) Cyclist West,drumcondra_in,Drumcondra inbound,direction
+Drumcondra Cyclists Inbound (Not On Site - Roadworks) Cyclist East,drumcondra_in,Drumcondra inbound,direction
+Drumcondra Cyclists Outbound (Not On Site - Roadworks),drumcondra_out,Drumcondra outbound,total
+Drumcondra Cyclists Outbound (Not On Site - Roadworks) Cyclist East,drumcondra_out,Drumcondra outbound,direction
+Drumcondra Cyclists Outbound (Not On Site - Roadworks) Cyclist West,drumcondra_out,Drumcondra outbound,direction
+Griffith Avenue (Clare Rd Side),griffith_clare,"Griffith Ave, Clare Rd side",total
+Griffith Avenue (Clare Rd Side) Cyclist South,griffith_clare,"Griffith Ave, Clare Rd side",direction
+Griffith Avenue (Clare Rd Side) Cyclist North,griffith_clare,"Griffith Ave, Clare Rd side",direction
+Griffith Avenue (Lane Side),griffith_lane,"Griffith Ave, lane side",total
+Griffith Avenue (Lane Side) Cyclist South,griffith_lane,"Griffith Ave, lane side",direction
+Griffith Avenue (Lane Side) Cyclist North,griffith_lane,"Griffith Ave, lane side",direction
+Grove Road Totem,grove_road,Grove Road,total
+Grove Road Totem OUT,grove_road,Grove Road,direction
+Grove Road Totem IN,grove_road,Grove Road,direction
+North Strand Rd N/B (Counter Removed for Roadworks) Cyclist,north_strand_nb,North Strand Rd northbound,total
+North Strand Rd S/B (Counter Removed for Roadworks) Cyclist,north_strand_sb,North Strand Rd southbound,total
+Richmond Street Inbound,richmond_in,Richmond St inbound,total
+Richmond Street Inbound Cyclist South,richmond_in,Richmond St inbound,direction
+Richmond Street Inbound Cyclist North,richmond_in,Richmond St inbound,direction
+Richmond Street Outbound,richmond_out,Richmond St outbound,total
+Richmond Street Outbound Cyclist North,richmond_out,Richmond St outbound,direction
+Richmond Street Outbound Cyclist South,richmond_out,Richmond St outbound,direction
