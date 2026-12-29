@@ -43,7 +43,21 @@ The 10:00 to 16:00 window is an **assumption** (daytime, outside both weekday pe
 
 The 10% threshold is a judgement about what is worth rescheduling for. A real user should set it.
 
-**When this was written:** after a first exploratory look at the 2023 data, but before the final pipeline was built. It is not a blind pre-registration. The fair test is to apply the rule, unchanged, to other years.
+**When this was written:** after a first exploratory look at the 2023 data, but before the final pipeline was built, so 2023 is not a blind test. Shreeraj approved the rule unchanged on 29 December 2026.
+
+## Test on other years
+
+The rule is applied unchanged to 2022, 2024 and 2025. These labels, and the [2023 advice](../outputs/recommendations_2023.csv), were fixed before any of those years was analysed. Only their column names and gaps had been looked at.
+
+| Label | Meaning |
+|---|---|
+| Held | The rule gives the same advice as 2023 |
+| Partly held | 2023's quietest day is still recommended, but the full advice differs |
+| No clear difference | No option is clearly worse that year, so the 2023 advice is not confirmed |
+| Reversed | 2023's quietest day is now clearly worse than another option |
+| Not testable | The counter fails the same quality checks, or its direction cannot be confirmed |
+
+Advice is then called **firm** if it held in at least two years and was never reversed, **conditional** if results are mixed or only one year could be tested, and is **withdrawn or rewritten** if any year reversed it.
 
 ## In scope and out of scope
 
@@ -51,7 +65,7 @@ The 10% threshold is a judgement about what is worth rescheduling for. A real us
 |---|---|
 | Counters that pass the quality checks | Roads without a counter |
 | Relative exposure by timing | Delay, safety, cost, noise, contractor availability |
-| 2023 | Citywide cycling levels and trends |
+| 2023, checked against 2022, 2024 and 2025 | Citywide cycling levels and trends |
 | Daytime works lasting a day or less | Where to build cycle lanes; causes of any pattern |
 
 ## Done when

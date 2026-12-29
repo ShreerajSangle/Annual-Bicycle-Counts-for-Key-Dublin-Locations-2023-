@@ -67,7 +67,7 @@ How much more exposure each blanket rule causes than the best option at that sit
 - What happens on roads with no working counter.
 - Whether 2023 was typical. Other years have not been tested yet.
 
-The two Clontarf counters are close together on the same route, so they are not independent evidence and their counts must not be added.
+The two Clontarf counters are about 1.8 km apart on the same coast road, so they are not independent evidence and their counts must not be added.
 
 ## Next steps
 

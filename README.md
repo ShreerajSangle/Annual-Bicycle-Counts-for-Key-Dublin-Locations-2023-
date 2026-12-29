@@ -1,8 +1,10 @@
 # When should works on Dublin's cycle routes happen?
 
+[![checks](https://github.com/ShreerajSangle/Annual-Bicycle-Counts-for-Key-Dublin-Locations-2023-/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/ShreerajSangle/Annual-Bicycle-Counts-for-Key-Dublin-Locations-2023-/actions/workflows/checks.yml)
+
 **An independent case study using Dublin City Council's 2023 hourly cycle counts.**
 
-> **Status: draft.** The analysis is complete and tested. The check against the official source and the final wording of the recommendation are [still open](docs/verify_checklist.md).
+> **Status: draft.** The analysis is complete and tested. The final wording of the recommendation and a hand recalculation are [still open](docs/verify_checklist.md).
 
 ## The answer
 
@@ -80,4 +82,4 @@ On Windows, activate with `.venv\Scripts\activate`. `run.py` rebuilds every tabl
 
 This began as college coursework in December 2024. I audited it, found errors that invalidated its results, and rebuilt it around a decision. [What went wrong](archive/coursework-2024/README.md) is documented.
 
-Data: [Cycle Counts, Dublin City Council and the National Transport Authority](https://data.gov.ie/en_GB/dataset/dublin-city-centre-cycle-counts), listed as Creative Commons Attribution 4.0.
+Data: [Cycle Counts, Dublin City Council and the National Transport Authority](https://data.gov.ie/en_GB/dataset/dublin-city-centre-cycle-counts), licensed under Creative Commons Attribution 4.0.
