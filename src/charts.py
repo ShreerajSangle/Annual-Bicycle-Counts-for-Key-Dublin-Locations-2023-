@@ -157,3 +157,46 @@ def availability_chart(hourly, table, names, path):
         "Daily status of each counter, 2023",
         path,
     )
+
+
+def years_chart(relative, names, years, path):
+    """The same comparison in every year, one panel per counter."""
+    sites = list(names)
+    fig, axes = plt.subplots(2, 3, figsize=(10, 6.4), sharex=True, sharey=True)
+    fig.subplots_adjust(left=0.08, right=0.98, top=0.77, bottom=0.07, wspace=0.08, hspace=0.24)
+    for ax, site in zip(axes.flat, sites):
+        ax.axhline(1, color=MUTED, lw=1.5, ls=(0, (6, 4)), zorder=1)
+        for i, year in enumerate(years):
+            rows = relative[(relative["site_id"] == site) & (relative["year"] == year)].set_index("option")
+            if rows.empty:
+                ax.text(i, 1.12, "Too few\nreadings", ha="center", va="bottom", fontsize=9, color=MUTED)
+                continue
+            for option, offset in [("Saturday", -0.13), ("Sunday", 0.13)]:
+                row = rows.loc[option]
+                ax.vlines(i + offset, row["ci_low"], row["ci_high"], color=COLOURS[option], lw=2)
+                ax.plot(i + offset, row["multiple_of_weekday"], "o", ms=6.5, color=COLOURS[option])
+        ax.set_title(names[site], loc="left", fontsize=11, fontweight="bold")
+        ax.set_xticks(range(len(years)), years)
+        ax.set_xlim(-0.5, len(years) - 0.5)
+        ax.set_ylim(0.5, 3)
+        ax.set_yticks([1, 2, 3], ["1×", "2×", "3×"])
+        ax.grid(axis="y", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+        ax.spines["left"].set_visible(False)
+    fig.legend(
+        handles=[
+            _key("Saturday"),
+            _key("Sunday"),
+            Line2D([], [], color=MUTED, lw=1.5, ls=(0, (6, 4)), label="Same as a weekday (1×)"),
+        ],
+        loc="upper left",
+        bbox_to_anchor=(0.012, 0.895),
+        ncol=3,
+        frameon=False,
+    )
+    _finish(
+        fig,
+        "Every year, Clontarf is about twice as busy at weekends; the city is not",
+        "Passes 10:00–16:00 against the average weekday. Lines show 95% intervals (some are smaller than the dot).",
+        path,
+    )
