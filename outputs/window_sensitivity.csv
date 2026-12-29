@@ -1,0 +1,19 @@
+site_id,window,recommended,avoid
+james_larkin_rd,10:00-16:00,Weekday,Saturday and Sunday
+pebble_beach,10:00-16:00,Weekday,Saturday and Sunday
+griffith_clare,10:00-16:00,Saturday or Sunday,Weekday
+grove_road,10:00-16:00,Saturday or Sunday,Weekday
+richmond_in,10:00-16:00,Sunday,Weekday and Saturday
+richmond_out,10:00-16:00,Sunday,Weekday and Saturday
+james_larkin_rd,09:00-15:00,Weekday,Saturday and Sunday
+pebble_beach,09:00-15:00,Weekday,Saturday and Sunday
+griffith_clare,09:00-15:00,No clear difference,
+grove_road,09:00-15:00,Sunday,Weekday and Saturday
+richmond_in,09:00-15:00,Sunday,Weekday and Saturday
+richmond_out,09:00-15:00,Sunday,Weekday and Saturday
+james_larkin_rd,10:00-14:00,Weekday,Saturday and Sunday
+pebble_beach,10:00-14:00,Weekday,Saturday and Sunday
+griffith_clare,10:00-14:00,No clear difference,
+grove_road,10:00-14:00,Saturday or Sunday,Weekday
+richmond_in,10:00-14:00,Sunday,Weekday and Saturday
+richmond_out,10:00-14:00,Sunday,Weekday and Saturday

@@ -1,0 +1,13 @@
+site_id,option,multiple_of_weekday,ci_low,ci_high
+james_larkin_rd,Saturday,1.8792,1.6672,2.0893
+james_larkin_rd,Sunday,2.4312,2.1149,2.7700
+pebble_beach,Saturday,1.9075,1.6947,2.1185
+pebble_beach,Sunday,2.3926,2.0805,2.7282
+griffith_clare,Saturday,0.8138,0.7456,0.8820
+griffith_clare,Sunday,0.8114,0.7388,0.8886
+grove_road,Saturday,0.9049,0.8569,0.9518
+grove_road,Sunday,0.8226,0.7735,0.8720
+richmond_in,Saturday,1.0848,1.0387,1.1282
+richmond_in,Sunday,0.8920,0.8426,0.9351
+richmond_out,Saturday,0.9840,0.9437,1.0243
+richmond_out,Sunday,0.7969,0.7446,0.8468
