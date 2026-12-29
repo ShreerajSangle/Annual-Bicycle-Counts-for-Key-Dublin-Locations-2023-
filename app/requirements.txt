@@ -1,0 +1,4 @@
+-r ../requirements.txt
+plotly==7.3.0
+statsmodels==0.15.0
+streamlit==1.69.0

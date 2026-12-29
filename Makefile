@@ -1,10 +1,10 @@
-.PHONY: setup data test lint app refresh
+.PHONY: setup data forecast test lint app
 setup:
 	pip install -r requirements-dev.txt
 data:
-	PYTHONPATH=src python -m cycling.pipeline
-refresh:
-	PYTHONPATH=src python -m cycling.ingest && PYTHONPATH=src python -m cycling.pipeline
+	python run.py
+forecast:
+	python -m src.forecast
 test:
 	pytest
 lint:

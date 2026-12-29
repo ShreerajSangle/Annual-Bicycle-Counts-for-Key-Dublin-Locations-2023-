@@ -110,3 +110,25 @@ def blanket_by_year(checks, base_advice):
         extra = windows.blanket_rules(group).drop(columns="site_id")
         rows.append({"year": year, "counters": len(group), **extra.max().add_prefix("worst_")})
     return pd.DataFrame(rows)
+
+
+def consistent_advice(base_advice, checks):
+    """What held at each counter in every year that could be tested, 2023 included.
+
+    quietest_every_year  options never clearly busier than the quietest one
+    busier_every_year    options clearly busier every time
+    """
+    tested = checks[checks["label"] != NOT_TESTABLE]
+    rows = []
+    for site, group in pd.concat([base_advice, tested]).groupby("site_id", sort=False):
+        busier = [set(split(value, " and ")) for value in group["avoid"].fillna("")]
+        ever, always = set.union(*busier), set.intersection(*busier)
+        rows.append(
+            {
+                "site_id": site,
+                "years_tested": len(group),
+                "quietest_every_year": " or ".join(o for o in windows.OPTIONS if o not in ever),
+                "busier_every_year": " and ".join(o for o in windows.OPTIONS if o in always),
+            }
+        )
+    return pd.DataFrame(rows)
