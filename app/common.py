@@ -1,60 +1,74 @@
-"""Shared loaders, filters and style for the Streamlit pages."""
-
-from __future__ import annotations
+"""Shared loading, sidebar choices and chart style for the dashboard pages."""
 
 import sys
 from pathlib import Path
 
-import pandas as pd
+import plotly.graph_objects as go
 import plotly.io as pio
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
 
-from cycling import features
-from cycling.config import load_counters
-from cycling.pipeline import load_hourly
+from src import clean, features  # noqa: E402
 
-ACCENT = "#0F766E"
-pio.templates["cycling"] = pio.templates["plotly_white"].update(
-    layout={"colorway": [ACCENT, "#D97706", "#475569", "#B91C1C", "#7C3AED"], "font": {"size": 13}}
+# The same colours as the charts in the brief.
+COLOURS = {"Weekday": "#257de0", "Saturday": "#f47230", "Sunday": "#00b894"}
+BLUE, ORANGE = "#257de0", "#f47230"
+YEARS = sorted(clean.RAW_FILES)
+
+pio.templates["cycling"] = go.layout.Template(
+    layout={
+        "colorway": [BLUE, ORANGE],
+        "font": {"size": 14, "color": "#191919"},
+        "margin": {"t": 40, "l": 10, "r": 10, "b": 10},
+        "legend": {"orientation": "h", "y": 1.12, "title": {"text": ""}},
+        "xaxis": {"gridcolor": "#e4e4e4", "zeroline": False, "automargin": True, "title": {"standoff": 12}},
+        "yaxis": {
+            "gridcolor": "#e4e4e4",
+            "zeroline": False,
+            "rangemode": "tozero",
+            "automargin": True,
+            "title": {"standoff": 12},
+        },
+        "plot_bgcolor": "white",
+        "paper_bgcolor": "white",
+    }
 )
 pio.templates.default = "cycling"
 
-ATTRIBUTION = "Contains data from Dublin City Council, licensed CC BY 4.0."
 
-
-def setup(title: str) -> None:
-    st.set_page_config(page_title=f"{title} | Dublin Cycling", page_icon="🚲", layout="wide")
+def setup(title):
+    st.set_page_config(page_title=f"{title} | Dublin cycle counts", page_icon="🚲", layout="wide")
     st.title(title)
+    st.sidebar.caption(
+        "Contains data from Dublin City Council and the National Transport Authority, CC BY 4.0. "
+        "An independent project, not an official service."
+    )
 
 
-@st.cache_data(ttl=3600, show_spinner="Loading data...")
-def hourly() -> pd.DataFrame:
-    return load_hourly()
+@st.cache_data(show_spinner="Loading counts...")
+def load(year):
+    return features.load_year(year)
 
 
-@st.cache_data
-def labels() -> dict[str, str]:
-    return {c["id"]: c["label"] for c in load_counters()}
+def remembered(label, options, key, default, names=str):
+    """A sidebar choice that is kept when the reader moves to another page."""
+    current = st.session_state.get(key, default)
+    index = options.index(current) if current in options else 0
+    choice = st.sidebar.selectbox(label, options, index=index, format_func=names)
+    st.session_state[key] = choice
+    return choice
 
 
-def data_through() -> str:
-    return hourly()["timestamp"].max().strftime("%d %b %Y")
+def choose_year():
+    return load(remembered("Year", YEARS, "chosen_year", clean.BASE_YEAR))
 
 
-def filtered() -> pd.DataFrame:
-    """Hourly data restricted by the sidebar date range."""
-    df = hourly()
-    lo, hi = df["timestamp"].min().date(), df["timestamp"].max().date()
-    with st.sidebar:
-        rng = st.date_input("Date range", (lo, hi), min_value=lo, max_value=hi)
-        st.caption(f"{ATTRIBUTION}\n\nData through: {data_through()}")
-    if isinstance(rng, tuple) and len(rng) == 2:
-        lo, hi = rng
-    return df[(df["timestamp"].dt.date >= lo) & (df["timestamp"].dt.date <= hi)]
+def choose_counter(data, options=None):
+    options = data.accepted if options is None else options
+    return remembered("Counter", options, "chosen_counter", "grove_road", data.names.get)
 
 
-def core_ids(df: pd.DataFrame) -> list[str]:
-    return features.core_counters(hourly())
+def show(fig):
+    st.plotly_chart(fig, width="stretch", theme=None)

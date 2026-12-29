@@ -11,8 +11,13 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -r requirements.txt
-      - run: pytest -q
+          cache-dependency-path: |
+            requirements*.txt
+            app/requirements.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check . && ruff format --check .
+      - name: Test the analysis and open every dashboard page
+        run: pytest -q
       - run: python run.py
       - name: Outputs and documents must match a fresh rebuild
         # Charts are left out because fonts differ between machines.

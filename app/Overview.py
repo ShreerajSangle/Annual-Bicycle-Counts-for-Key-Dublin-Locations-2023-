@@ -1,49 +1,35 @@
-import plotly.express as px
+import plotly.graph_objects as go
 import streamlit as st
 
-from common import core_ids, features, filtered, labels, setup
+from common import BLUE, choose_counter, choose_year, features, setup, show
 
-setup("Dublin cycling at a glance")
-df = filtered()
-core = core_ids(df)
-names = labels()
+setup("Dublin cycle counts")
+data = choose_year()
+site = choose_counter(data)
+daily = features.daily_passes(data.hourly[[site]])[site]
+weekend = daily.index.day_of_week >= 5
+weekday_mean, weekend_mean = daily[~weekend].mean(), daily[weekend].mean()
+hours = features.weekday_hour_profile(data.hourly[site])
 
-daily = features.daily_by_counter(df)
-net = features.network_daily(daily, core)
-summary = features.counter_summary(df)
-core_sum = summary[summary["counter_id"].isin(core)].sort_values("total", ascending=False)
+st.subheader(f"{data.names[site]}, {daily.index[0].year}")
+a, b, c = st.columns(3)
+a.metric("Average weekday", f"{weekday_mean:,.0f} passes")
+b.metric("Average weekend day", f"{weekend_mean:,.0f} passes")
+b.caption(f"{weekend_mean / weekday_mean - 1:+.0%} compared with a weekday")
+c.metric("Busiest weekday hour", f"{hours.loc['Mon':'Fri'].mean().idxmax():02d}:00")
 
-total = int(net.sum())
-top = core_sum.iloc[0]
-weekday_avg = net[net.index.dayofweek < 5].mean()
-weekend_avg = net[net.index.dayofweek >= 5].mean()
-
-c1, c2, c3, c4 = st.columns(4)
-c1.metric(
-    "Cycle trips counted", f"{total:,}", help="Sum of the always-reporting counters, one count per cyclist."
+fig = go.Figure()
+fig.add_scatter(x=daily.index, y=daily, name="Each day", line={"color": "#b9d5f5", "width": 1})
+fig.add_scatter(
+    x=daily.index,
+    y=daily.rolling(7, min_periods=4).mean(),
+    name="7-day average",
+    line={"color": BLUE, "width": 2},
 )
-c2.metric(
-    "Busiest counter", names[top["counter_id"]], f"{top['total'] / core_sum['total'].sum():.0%} of trips"
-)
-c3.metric("Avg weekday", f"{weekday_avg:,.0f}")
-c4.metric("Avg weekend day", f"{weekend_avg:,.0f}", f"{weekend_avg / weekday_avg - 1:.0%} vs weekday")
-
+fig.update_layout(yaxis_title="Passes per day", hovermode="x unified")
+show(fig)
 st.caption(
-    f"Based on {len(core)} counters that reported almost every hour. "
-    "Counters that were offline are excluded, not counted as zero (see Data health)."
+    f"{len(data.accepted)} of {len(data.table)} counters passed the quality checks this year, so only those can "
+    "be chosen. Counters are not added together, because one cyclist can pass several of them."
 )
-
-fig = px.line(
-    net.reset_index(), x="date", y="network_total", labels={"date": "", "network_total": "Trips per day"}
-)
-fig.add_scatter(x=net.index, y=net.rolling(7, min_periods=4).mean(), name="7-day average", line={"width": 3})
-fig.update_layout(legend={"orientation": "h", "y": 1.1}, margin={"t": 30})
-st.plotly_chart(fig, width="stretch")
-
-peak = features.hour_weekday_profile(df, core)
-by_hour = peak.sum()
-h1, h2 = by_hour.nlargest(2).index
-st.markdown(
-    f"**Takeaway:** volume peaks at **{h1:02d}:00** and **{h2:02d}:00**, the commute hours. "
-    f"A weekend day sees about **{abs(weekend_avg / weekday_avg - 1):.0%} fewer** trips than a weekday."
-)
+st.page_link("pages/1_Works_timing.py", label="When should works happen here?", icon="🚧")

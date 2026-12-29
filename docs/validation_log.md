@@ -35,6 +35,9 @@
 | Unused weeks | Advice from odd weeks tested on even weeks | Direction held at 6 of 6; saving still 10% or more at 4 of 6 |
 | Match with official source | Whole 2023 file compared with the [official download](https://data.smartdublin.ie/dataset/d26ce6c0-2e1c-4b72-8fbd-cb9f9cbbc118/resource/d3dc292c-1612-4474-8218-c0bbddce77b0/download/cycle-counts-1-jan-31-december-2023.csv) by script, 29 December 2026 | Identical, byte for byte |
 | Other years | 2023 advice fixed in a commit, then the same rule applied to 2022, 2024 and 2025 | 10 of 14 identical, 4 partly held, 0 reversed |
+| Dashboard agrees with the brief | Accepted counters compared for all four years | Same counters |
+| Dashboard opens | Every page opened in every year | No errors |
+| Forecast scores | Recalculated on every test run | Match the published file |
 | Rebuilt on another machine | GitHub reruns the tests and compares every table on each push | See the badge in the README |
 | Reproduced by another person | README only | **Not done yet** |
 

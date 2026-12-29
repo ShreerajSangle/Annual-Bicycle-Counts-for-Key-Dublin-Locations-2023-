@@ -33,6 +33,14 @@ I fixed this advice first, then applied the same rule to 2022, 2024 and 2025. **
 
 *Firm* means identical advice in at least two other years and no reversal. *Conditional* means the results were mixed. Griffith Avenue is firm only for windows that include 15:00 to 16:00. The full rule is in the [requirements](docs/requirements.md).
 
+## Explore it yourself
+
+A dashboard shows the advice for each counter, the evidence behind it, and how cycling varies by hour, season and direction. It uses the same accepted counters as the brief.
+
+![Dashboard page showing the works-timing advice for Grove Road](docs/screenshots/works-timing.png)
+
+It also tests a simple two-week forecast. The model had a lower error than repeating the last week in all 24 counter-years tested. The timing advice does not use it.
+
 **Read next:** [decision brief](docs/brief.md) (2 pages) · [case study](docs/case_study.md) · [how it was checked](docs/validation_log.md) · [metrics](docs/metrics.md)
 
 ## Can the data be trusted?
@@ -66,6 +74,15 @@ python run.py
 pytest
 ```
 
+To open the dashboard, which needs a few more packages:
+
+```bash
+pip install -r app/requirements.txt
+```
+```bash
+streamlit run app/Overview.py
+```
+
 On Windows, activate with `.venv\Scripts\activate`. `run.py` rebuilds every table and chart in `outputs/`, and the tables in this page and the brief.
 
 ## What is here
@@ -73,7 +90,8 @@ On Windows, activate with `.venv\Scripts\activate`. `run.py` rebuilds every tabl
 | Path | Contents |
 |---|---|
 | `run.py`, `src/` | The pipeline: clean, check counters, compare timings, draw charts |
-| `tests/` | Checks on the data, cleaning and decision rule |
+| `app/` | The dashboard. [How it works](docs/methodology.md) |
+| `tests/` | Checks on the data, cleaning, decision rule and dashboard |
 | `data/raw/` | The official files, unchanged, with [sources](data/raw/SOURCES.md) |
 | `data/reference/` | Which column belongs to which counter; public holidays |
 | `outputs/` | Every number quoted in the documents |
@@ -84,4 +102,4 @@ On Windows, activate with `.venv\Scripts\activate`. `run.py` rebuilds every tabl
 
 This began as college coursework in December 2024. I audited it, found errors that invalidated its results, and rebuilt it around a decision. [What went wrong](archive/coursework-2024/README.md) is documented.
 
-Data: [Cycle Counts, Dublin City Council and the National Transport Authority](https://data.gov.ie/en_GB/dataset/dublin-city-centre-cycle-counts), licensed under Creative Commons Attribution 4.0.
+Data: [Cycle Counts, Dublin City Council and the National Transport Authority](https://data.gov.ie/en_GB/dataset/dublin-city-centre-cycle-counts), licensed under Creative Commons Attribution 4.0. Code: [MIT licence](LICENSE).

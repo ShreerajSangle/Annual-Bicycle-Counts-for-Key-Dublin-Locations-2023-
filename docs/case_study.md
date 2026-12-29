@@ -20,7 +20,7 @@ The first version was 2024 coursework with an ARIMA forecast, a classifier and a
 | Dropped the hour, then kept one row per day | A "daily" forecast built on midnight, under 1% of the volume |
 | Predicted a total from its own parts | A perfect score that meant nothing |
 
-The forecast also lost to repeating the last week (error of 45.6 against 35.0), and always guessing "busy" matched the classifier's accuracy. I removed all the models. None of them helped anyone decide anything.
+The forecast also lost to repeating the last week (error of 45.6 against 35.0), and always guessing "busy" matched the classifier's accuracy. I removed all of these models. None of them helped anyone decide anything.
 
 ## What I did instead
 
@@ -28,6 +28,9 @@ The forecast also lost to repeating the last week (error of 45.6 against 35.0), 
 2. **Tested the counters.** Six of twelve were usable all year. I rejected four and set aside two that covered part of the year.
 3. **Compared the options** by average passes from 10:00 to 16:00, with intervals.
 4. **Tried to break the result.** I fixed the 2023 advice, then applied the same rule to 2022, 2024 and 2025.
+5. **Built a dashboard** so that anyone can look up a counter and see the evidence.
+
+I kept one small forecast in the dashboard, to do properly what the coursework got wrong. It is scored only on days it has not seen, and it beat repeating the last week in all 24 counter-years. The advice does not depend on it.
 
 ## What I found
 

@@ -26,11 +26,12 @@ Sources: [`timing_table.csv`](../outputs/timing_table.csv), [`weekend_ratio.csv`
 | Internal consistency | Hours where total ≠ sum of directions | 0 | 0 in all four years | Not proof of sensor accuracy | Measured |
 | Holds in unused weeks | Advice from odd weeks tested on even weeks | 6 of 6 | Direction 6 of 6; saving of 10% or more 4 of 6 | Same year | Measured |
 | Holds in other years | Usable counter-years with identical advice | 14 of 14 | 10 of 14; 4 partly held; 0 reversed | Only three counters in 2025 | Measured |
+| Forecast error | Average daily error over eight unseen two-week periods | Repeating the last week | Lower in 24 of 24 counter-years, by 4% to 29% | A side test; the advice does not use it | Measured |
 | Rebuilds automatically | Tables compared after a rebuild on GitHub | No differences | See the badge in the README | Charts are not compared | Measured |
 | Hand recalculation | Three figures repeated in a spreadsheet | 3 of 3 | – | Needs a person | Needs more work |
 | Reproduced by someone else | One person using only the README | Works first time | – | Record failures too | Needs more work |
 
-Sources: [`v1_audit.csv`](../outputs/v1_audit.csv), [`quality_table.csv`](../outputs/quality_table.csv), [`holdout_check.csv`](../outputs/holdout_check.csv), [`year_check.csv`](../outputs/year_check.csv).
+Sources: [`v1_audit.csv`](../outputs/v1_audit.csv), [`quality_table.csv`](../outputs/quality_table.csv), [`holdout_check.csv`](../outputs/holdout_check.csv), [`year_check.csv`](../outputs/year_check.csv), [`forecast_check.csv`](../outputs/forecast_check.csv).
 
 ## 3. Real-world impact: none measured, none claimed
 
