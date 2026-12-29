@@ -1,0 +1,19 @@
+year,site_id,site_name,advice_2023,label,reason,weekday_passes,saturday_passes,sunday_passes,recommended,avoid
+2022,james_larkin_rd,"Clontarf, James Larkin Rd",Weekday,Held,,290.7440,578.3269,672.8824,Weekday,Saturday and Sunday
+2022,pebble_beach,"Clontarf, Pebble Beach",Weekday,Held,,365.2640,746.6923,848.6275,Weekday,Saturday and Sunday
+2022,griffith_clare,"Griffith Ave, Clare Rd side",Saturday or Sunday,Not testable,Only 84% of hours are usable,,,,,
+2022,grove_road,Grove Road,Saturday or Sunday,Partly held,,666.5600,668.8269,578.2745,Sunday,Weekday and Saturday
+2022,richmond_in,Richmond St inbound,Sunday,Partly held,,473.8040,539.1154,433.3725,Weekday or Sunday,Saturday
+2022,richmond_out,Richmond St outbound,Sunday,Held,,360.5800,369.6538,299.1569,Sunday,Weekday and Saturday
+2024,james_larkin_rd,"Clontarf, James Larkin Rd",Weekday,Held,,246.2817,504.6731,622.2549,Weekday,Saturday and Sunday
+2024,pebble_beach,"Clontarf, Pebble Beach",Weekday,Held,,346.1111,723.4423,859.1569,Weekday,Saturday and Sunday
+2024,griffith_clare,"Griffith Ave, Clare Rd side",Saturday or Sunday,Held,,102.3571,86.5769,86.0392,Saturday or Sunday,Weekday
+2024,grove_road,Grove Road,Saturday or Sunday,Partly held,,618.0794,566.5577,504.3922,Sunday,Weekday and Saturday
+2024,richmond_in,Richmond St inbound,Sunday,Partly held,,396.4683,444.9038,362.9412,Weekday or Sunday,Saturday
+2024,richmond_out,Richmond St outbound,Sunday,Held,,303.8135,300.3846,254.1765,Sunday,Weekday and Saturday
+2025,james_larkin_rd,"Clontarf, James Larkin Rd",Weekday,Held,,265.3960,470.2308,561.6154,Weekday,Saturday and Sunday
+2025,pebble_beach,"Clontarf, Pebble Beach",Weekday,Held,,383.1080,694.1538,807.5192,Weekday,Saturday and Sunday
+2025,griffith_clare,"Griffith Ave, Clare Rd side",Saturday or Sunday,Held,,122.1952,96.9038,105.5385,Saturday or Sunday,Weekday
+2025,grove_road,Grove Road,Saturday or Sunday,Not testable,Usable readings stop on 29 October,,,,,
+2025,richmond_in,Richmond St inbound,Sunday,Not testable,Usable readings stop on 3 January,,,,,
+2025,richmond_out,Richmond St outbound,Sunday,Not testable,Only 62% of hours are usable,,,,,

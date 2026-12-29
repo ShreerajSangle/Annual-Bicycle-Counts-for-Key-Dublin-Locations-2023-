@@ -4,7 +4,7 @@
 
 ## The problem
 
-Works on cycle routes disrupt people cycling. "Do it at the weekend" sounds considerate, but it assumes every route is a commuter route. I used Dublin's 2023 hourly counts to ask when works would meet the fewest cyclists at each counter.
+Works on cycle routes disrupt people cycling. "Do it at the weekend" sounds considerate, but it assumes every route is a commuter route. I used Dublin's hourly counts to ask when works would meet the fewest cyclists at each counter.
 
 There was no client. I assumed the reader is someone who schedules works, and wrote down [what they would need](requirements.md).
 
@@ -27,24 +27,28 @@ The forecast also lost to repeating the last week (error of 45.6 against 35.0), 
 1. **Set the decision first:** weekday, Saturday or Sunday, and how big a difference is worth acting on.
 2. **Tested the counters.** Six of twelve were usable all year. I rejected four and set aside two that covered part of the year.
 3. **Compared the options** by average passes from 10:00 to 16:00, with intervals.
-4. **Tried to break the result** with unused weeks, other windows, each quarter, and a separate recalculation.
+4. **Tried to break the result.** I fixed the 2023 advice, then applied the same rule to 2022, 2024 and 2025.
 
 ## What I found
 
-Clontarf is about twice as busy on weekend days as on weekdays, so weekend works there are the wrong choice. At the city counters Sunday is quietest, but by a modest margin. The [decision brief](brief.md) has the full table.
+Between 10:00 and 16:00, Clontarf is about twice as busy on weekend days as on weekdays, so weekend works there would meet far more cyclists. At the city counters Sunday is usually quietest, but by a modest margin. The [decision brief](brief.md) has the full table.
 
-The less obvious result is about blanket rules. Sunday is the lowest option at four of six counters, yet it is the *worst* single rule, because its one failure is so large. Weekday off-peak is rarely the best option in the city, but it never misses by more than 25%.
+The advice was never reversed in another year. Ten of 14 usable tests gave identical advice. The other four changed the detail: at Richmond Street inbound, Sunday's advantage over weekdays fell below my threshold, so I withdrew that part and kept only "avoid Saturday".
+
+I was also wrong about Griffith Avenue. I had labelled it weak from 2023 alone, and it then held in both years that could be tested.
+
+The less obvious result is about blanket rules. In 2023 Sunday was the lowest option at four of six counters, yet it is the *worst* single rule, because its one failure is so large. Weekday off-peak is rarely the best option in the city, but its worst miss in any year was about 26%.
 
 ## What I would not claim
 
-Nobody has used this. It measures how many cyclists would pass, not delay, safety or money. The Griffith Avenue result is weak, and one year may not be typical.
+Nobody has used this. It measures how many cyclists would pass, not delay, safety or money. Only three counters could be tested in 2025, and weather has not been separated out.
 
 ## What would change my mind
 
-- Other years showing a different pattern at Clontarf.
+- Clontarf's weekend pattern disappearing on dry days or in new data.
 - Evidence that weekend works are much cheaper or safer.
 - A scheduler telling me that a 10% difference would never affect a decision.
 
 ## Next
 
-Apply the same rule, unchanged, to 2022, 2024 and 2025.
+Check how much of the pattern is weather, and ask someone who schedules works whether this would change a decision.
