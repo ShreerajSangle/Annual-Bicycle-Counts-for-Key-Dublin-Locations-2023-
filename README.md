@@ -1,6 +1,6 @@
 # When should works on Dublin's cycle routes happen?
 
-[![checks](https://github.com/ShreerajSangle/Annual-Bicycle-Counts-for-Key-Dublin-Locations-2023-/actions/workflows/checks.yml/badge.svg?branch=claude/inspiring-heisenberg-zpwcbe)](https://github.com/ShreerajSangle/Annual-Bicycle-Counts-for-Key-Dublin-Locations-2023-/actions/workflows/checks.yml)
+[![checks](https://github.com/ShreerajSangle/Annual-Bicycle-Counts-for-Key-Dublin-Locations-2023-/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/ShreerajSangle/Annual-Bicycle-Counts-for-Key-Dublin-Locations-2023-/actions/workflows/checks.yml)
 
 **An independent case study using Dublin's open hourly cycle counts, 2022 to 2025.**
 
