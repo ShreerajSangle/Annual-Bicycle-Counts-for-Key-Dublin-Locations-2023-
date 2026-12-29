@@ -1,0 +1,12 @@
+measure,value,note
+v1 total passes,5614428.0000,Site totals plus their directional parts
+Correct total passes,2807214.0000,Site totals only
+Double counting factor,2.0000,1.0 is correct
+Blank cells turned into zero,37300.0000,Should be 0
+Grove Road passes removed by outlier clipping (%),11.1055,Should be 0
+Charleville Mall passes removed by outlier clipping (%),60.3886,Should be 0
+Share of v1 volume used by its 'daily' forecast (%),0.8247,Midnight rows only
+v1 ARIMA forecast error (RMSE),45.5670,Read from the archived notebook
+Error from repeating the last training week (RMSE),34.9505,Same series and split
+v1 classifier accuracy (%),94.5200,Read from the archived notebook
+Accuracy from always guessing 'busy' (%),94.5205,Same threshold and split

@@ -1,0 +1,7 @@
+site_id,site_name,weekday_passes,saturday_passes,sunday_passes,recommended,avoid,largest_saving_pct,evidence
+james_larkin_rd,"Clontarf, James Larkin Rd",263.8760,495.8846,641.5385,Weekday,Saturday and Sunday,58.8682,Firm
+pebble_beach,"Clontarf, Pebble Beach",355.8514,678.7885,851.4231,Weekday,Saturday and Sunday,58.2051,Firm
+griffith_clare,"Griffith Ave, Clare Rd side",96.2280,78.3077,78.0769,Saturday or Sunday,Weekday,18.8626,Weak
+grove_road,Grove Road,631.1720,571.1731,519.2115,Saturday or Sunday,Weekday,17.7385,Moderate
+richmond_in,Richmond St inbound,411.5600,446.4423,367.1154,Sunday,Weekday and Saturday,17.7687,Moderate
+richmond_out,Richmond St outbound,317.3200,312.2308,252.8654,Sunday,Weekday and Saturday,20.3122,Firm
